@@ -18,6 +18,9 @@
                                  font_size,
                                  line_width = 0.5) {
 
+  if (!requireNamespace("COMPASS", quietly = TRUE)) {
+    stop("Score plots require COMPASS. Install COMPASS or use type = 'pp' for posterior probabilities.")
+  }
   # prep
   score_tbl <- purrr::map_df(seq_along(c_obj), function(i) {
     x <- c_obj[[i]]

@@ -17,6 +17,7 @@ LazyData: true
 Depends: 
     R (>= 4.1.0)
 Suggests: 
+    COMPASS,
     knitr,
     rmarkdown,
     testthat (>= 3.0.0)
@@ -28,7 +29,6 @@ Imports:
     rlang,
     tidyr,
     cowplot,
-    COMPASS,
     RColorBrewer,
     ggplot2,
     dplyr

@@ -14,6 +14,9 @@ functions for working with output from COMPASS.
 
 ## Installation
 
+For posterior probabilities alone, use `plot_compass(..., type = "pp")`.
+Score plots need the optional Bioconductor package `COMPASS`.
+
 You can install the latest version of UtilsCompassSV from
 [GitHub](https://www.github.com) with
 
