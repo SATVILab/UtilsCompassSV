@@ -9,3 +9,5 @@ data-raw/*
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
+^AGENTS\.md$
+^\.agents$
