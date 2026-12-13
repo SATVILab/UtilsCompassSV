@@ -192,7 +192,7 @@ library(UtilsCompassSV)
 data("c_obj_list", package = "UtilsCompassSV")
 plot_compass(
   c_obj = c_obj_list,
-  type = c("pp", "scores"),
+  type = "pp",
   return_plot_list = FALSE,
   shift_plot_scores = c(-0.05, 0.05),
   shift_plot_pp_y = -0.075,

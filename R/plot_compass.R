@@ -115,7 +115,7 @@
 #' data("c_obj_list", package = "UtilsCompassSV")
 #' plot_compass(
 #'   c_obj = c_obj_list,
-#'   type = c("pp", "scores"),
+#'   type = "pp",
 #'   return_plot_list = FALSE,
 #'   shift_plot_scores = c(-0.05, 0.05),
 #'   shift_plot_pp_y = -0.075,
@@ -195,7 +195,7 @@ plot_compass <- function(c_obj,
   }
 
   # ensure c_obj is a list
-  if (!is.list(c_obj) || identical(class(c_obj), "COMPASSResult")) {
+  if (!is.list(c_obj) && !inherits(c_obj, "COMPASSResult")) {
     stop("c_obj must either have class COMPASSResult
      or be a (possible named) list of such objects.")
   }
@@ -244,7 +244,7 @@ plot_compass <- function(c_obj,
   }
 
   # save individaul plots
-  if (save_ind) {
+  if (save && save_ind) {
     .save_layout(
       ind = TRUE, p_list_pp = p_list_pp,
       p_list_scores = p_list_scores,
@@ -263,7 +263,7 @@ plot_compass <- function(c_obj,
     )
   }
 
-  if (save_grid) {
+  if (save && save_grid) {
     .save_layout(
       ind = FALSE, p_list_pp = p_list_pp,
       p_list_scores = p_list_scores,

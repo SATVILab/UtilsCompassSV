@@ -5,7 +5,7 @@
 
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/SATVILab/compassutils/workflows/R-CMD-check/badge.svg)](https://github.com/SATVILab/compassutils/actions)
+[![R-CMD-check](https://github.com/SATVILab/UtilsCompassSV/workflows/R-CMD-check/badge.svg)](https://github.com/SATVILab/UtilsCompassSV/actions)
 [![Codecov](https://codecov.io/gh/SATVILab/UtilsCompassSV/branch/master/graph/badge.svg)](https://app.codecov.io/gh/SATVILab/UtilsCompassSV?branch=master)
 <!-- badges: end -->
 
@@ -115,3 +115,7 @@ response_prob(c_obj = c_obj_list[[4]]) %>%
 |  010978_D0  |   1    |
 |  010993_D0  | 0.8039 |
 |  020185_D0  |   0    |
+
+## Development
+
+Open the repository in a devcontainer using `ghcr.io/miguelrodo/devcontainers-main:v1.18.0`. Run `pak::local_install_deps(dependencies = NA)` for required packages. Install optional analysis and test dependencies separately. Score plots require a compatible Bioconductor COMPASS installation. Use `type = "pp"` for posterior probabilities alone.

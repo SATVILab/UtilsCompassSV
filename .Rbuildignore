@@ -11,3 +11,4 @@ data-raw/*
 ^pkgdown$
 ^AGENTS\.md$
 ^\.agents$
+^\.devcontainer$

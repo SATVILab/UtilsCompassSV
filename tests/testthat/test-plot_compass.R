@@ -57,80 +57,82 @@ test_that("plot_compass works", {
   expect_true(file.exists(file.path(tempdir(), "compass_boxplots_grid.png")))
   rm_fn()
 
-  plot_compass(c_obj_list[1],
-    dir_save = tempdir(), type = c("pp", "scores"),
-    return = FALSE, shift_plot_scores = c(-0.05, 0.05), facet = FALSE,
-    shift_plot_pp_y = -0.05, shift_plot_heatmap_x = 0.05
-  )
-  expect_true(file.exists(file.path(tempdir(), "compass_boxplots_grid.png")))
-  rm_fn()
-
-  # boxplot widths
-  # ------------------
-  plot_compass(c_obj_list[1],
-    dir_save = tempdir(), type = c("pp", "scores"),
-    return = FALSE, shift_plot_scores = c(-0.05, 0.05), facet = FALSE,
-    shift_plot_pp_y = -0.05,
-    boxplot_width_pp = 0.1, boxplot_width_scores = 0.3, shift_plot_heatmap_x = 0.05
-  )
-  expect_true(file.exists(file.path(tempdir(), "compass_boxplots_grid.png")))
-  rm_fn()
-
-  # scores lims
-  # ------------------
-  plot_compass(c_obj_list[1],
-    dir_save = tempdir(), type = c("pp", "scores"),
-    return = FALSE, shift_plot_scores = c(-0.05, 0.05), facet = FALSE,
-    shift_plot_pp_y = -0.05,
-    plot_scores_lims_y = c(0, 0.5)
-  )
-  expect_true(file.exists(file.path(tempdir(), "compass_boxplots_grid.png")))
-  rm_fn()
-
-  # test naming
-  # ---------------
-  plot_compass(c_obj_list,
-    dir_save = tempdir(), type = c("pp", "scores"),
-    return = FALSE, shift_plot_scores = c(-0.05, 0.05), facet = FALSE,
-    shift_plot_pp_y = -0.05, shift_plot_heatmap_x = 0.052, file_grid = "alternate"
-  )
-  expect_true(!file.exists(file.path(tempdir(), "compass_boxplots_grid.png")))
-  expect_true(file.exists(file.path(tempdir(), "alternate.png")))
-  rm_fn()
-  plot_compass(c_obj_list,
-    dir_save = tempdir(), type = c("pp", "scores"),
-    return = FALSE, shift_plot_scores = c(-0.05, 0.05), facet = FALSE,
-    shift_plot_pp_y = -0.05, shift_plot_heatmap_x = 0.052, file_grid = "alternate",
-    save_grid = FALSE, save_ind = TRUE, file_ind = c("a", "b", "c", "d")
-  )
-  expect_true(!file.exists(file.path(tempdir(), "compass_boxplots-EBV_CMV.png")))
-  expect_true(!file.exists(file.path(tempdir(), "compass_boxplots-Live Mtb.png")))
-  expect_true(!file.exists(file.path(tempdir(), "compass_boxplots-Non-secreted Mtb proteins.png")))
-  expect_true(!file.exists(file.path(tempdir(), "compass_boxplots-Secreted Mtb proteins.png")))
-  expect_true(file.exists(file.path(tempdir(), "a.png")))
-  expect_true(file.exists(file.path(tempdir(), "b.png")))
-  expect_true(file.exists(file.path(tempdir(), "c.png")))
-  expect_true(file.exists(file.path(tempdir(), "d.png")))
-  rm_fn()
-  plot_compass(c_obj_list,
-    dir_save = tempdir(), type = c("pp", "scores"),
-    return = FALSE, shift_plot_scores = c(-0.05, 0.05), facet = FALSE,
-    shift_plot_pp_y = -0.05, shift_plot_heatmap_x = 0.052, file_grid = "alternate",
-    save_grid = FALSE, save_ind = TRUE, file_ind = setNames(
-      c("a", "b", "c", "d"),
-      names(c_obj_list)[c(2, 1, 4, 3)]
+  if (requireNamespace("COMPASS", quietly = TRUE)) {
+    plot_compass(c_obj_list[1],
+      dir_save = tempdir(), type = c("pp", "scores"),
+      return = FALSE, shift_plot_scores = c(-0.05, 0.05), facet = FALSE,
+      shift_plot_pp_y = -0.05, shift_plot_heatmap_x = 0.05
     )
-  )
-  expect_true(!file.exists(file.path(tempdir(), "compass_boxplots-EBV_CMV.png")))
-  expect_true(!file.exists(file.path(tempdir(), "compass_boxplots-Live Mtb.png")))
-  expect_true(!file.exists(file.path(tempdir(), "compass_boxplots-Non-secreted Mtb proteins.png")))
-  expect_true(!file.exists(file.path(tempdir(), "compass_boxplots-Secreted Mtb proteins.png")))
-  expect_true(file.exists(file.path(tempdir(), "a.png")))
-  expect_true(file.exists(file.path(tempdir(), "b.png")))
-  expect_true(file.exists(file.path(tempdir(), "c.png")))
-  expect_true(file.exists(file.path(tempdir(), "d.png")))
-  rm_fn()
+    expect_true(file.exists(file.path(tempdir(), "compass_boxplots_grid.png")))
+    rm_fn()
 
+    # boxplot widths
+    # ------------------
+    plot_compass(c_obj_list[1],
+      dir_save = tempdir(), type = c("pp", "scores"),
+      return = FALSE, shift_plot_scores = c(-0.05, 0.05), facet = FALSE,
+      shift_plot_pp_y = -0.05,
+      boxplot_width_pp = 0.1, boxplot_width_scores = 0.3, shift_plot_heatmap_x = 0.05
+    )
+    expect_true(file.exists(file.path(tempdir(), "compass_boxplots_grid.png")))
+    rm_fn()
+
+    # scores lims
+    # ------------------
+    plot_compass(c_obj_list[1],
+      dir_save = tempdir(), type = c("pp", "scores"),
+      return = FALSE, shift_plot_scores = c(-0.05, 0.05), facet = FALSE,
+      shift_plot_pp_y = -0.05,
+      plot_scores_lims_y = c(0, 0.5)
+    )
+    expect_true(file.exists(file.path(tempdir(), "compass_boxplots_grid.png")))
+    rm_fn()
+
+    # test naming
+    # ---------------
+    plot_compass(c_obj_list,
+      dir_save = tempdir(), type = c("pp", "scores"),
+      return = FALSE, shift_plot_scores = c(-0.05, 0.05), facet = FALSE,
+      shift_plot_pp_y = -0.05, shift_plot_heatmap_x = 0.052, file_grid = "alternate"
+    )
+    expect_true(!file.exists(file.path(tempdir(), "compass_boxplots_grid.png")))
+    expect_true(file.exists(file.path(tempdir(), "alternate.png")))
+    rm_fn()
+    plot_compass(c_obj_list,
+      dir_save = tempdir(), type = c("pp", "scores"),
+      return = FALSE, shift_plot_scores = c(-0.05, 0.05), facet = FALSE,
+      shift_plot_pp_y = -0.05, shift_plot_heatmap_x = 0.052, file_grid = "alternate",
+      save_grid = FALSE, save_ind = TRUE, file_ind = c("a", "b", "c", "d")
+    )
+    expect_true(!file.exists(file.path(tempdir(), "compass_boxplots-EBV_CMV.png")))
+    expect_true(!file.exists(file.path(tempdir(), "compass_boxplots-Live Mtb.png")))
+    expect_true(!file.exists(file.path(tempdir(), "compass_boxplots-Non-secreted Mtb proteins.png")))
+    expect_true(!file.exists(file.path(tempdir(), "compass_boxplots-Secreted Mtb proteins.png")))
+    expect_true(file.exists(file.path(tempdir(), "a.png")))
+    expect_true(file.exists(file.path(tempdir(), "b.png")))
+    expect_true(file.exists(file.path(tempdir(), "c.png")))
+    expect_true(file.exists(file.path(tempdir(), "d.png")))
+    rm_fn()
+    plot_compass(c_obj_list,
+      dir_save = tempdir(), type = c("pp", "scores"),
+      return = FALSE, shift_plot_scores = c(-0.05, 0.05), facet = FALSE,
+      shift_plot_pp_y = -0.05, shift_plot_heatmap_x = 0.052, file_grid = "alternate",
+      save_grid = FALSE, save_ind = TRUE, file_ind = setNames(
+        c("a", "b", "c", "d"),
+        names(c_obj_list)[c(2, 1, 4, 3)]
+      )
+    )
+    expect_true(!file.exists(file.path(tempdir(), "compass_boxplots-EBV_CMV.png")))
+    expect_true(!file.exists(file.path(tempdir(), "compass_boxplots-Live Mtb.png")))
+    expect_true(!file.exists(file.path(tempdir(), "compass_boxplots-Non-secreted Mtb proteins.png")))
+    expect_true(!file.exists(file.path(tempdir(), "compass_boxplots-Secreted Mtb proteins.png")))
+    expect_true(file.exists(file.path(tempdir(), "a.png")))
+    expect_true(file.exists(file.path(tempdir(), "b.png")))
+    expect_true(file.exists(file.path(tempdir(), "c.png")))
+    expect_true(file.exists(file.path(tempdir(), "d.png")))
+    rm_fn()
+
+  }
   get_cyt_lab <- function(cyt) {
     lapply(cyt, function(cyt_ind) {
       switch(cyt_ind,
@@ -228,6 +230,7 @@ test_that("plot_compass works with type as factor", {
 })
 
 test_that("plot_compass auto-adds pp when not in type", {
+  skip_if_not_installed("COMPASS")
   data("c_obj_list", package = "UtilsCompassSV")
   # Type "scores" alone should still work because pp is auto-added
   plot_compass(
@@ -241,6 +244,7 @@ test_that("plot_compass auto-adds pp when not in type", {
 })
 
 test_that("plot_compass returns plot list when return_plot_list is TRUE", {
+  skip_if_not_installed("COMPASS")
   data("c_obj_list", package = "UtilsCompassSV")
   result <- plot_compass(
     c_obj_list[1],
@@ -269,4 +273,15 @@ test_that("plot_compass assigns names to unnamed list", {
   expect_true("grp1" %in% names(result$p_probs))
   expect_true("grp2" %in% names(result$p_probs))
   cleanup_test_files()
+})
+
+test_that("a single COMPASSResult works without the scoring dependency", {
+  obj <- c_obj_list[[1]]
+  dest <- tempfile()
+  dir.create(dest)
+  expect_true(is.list(plot_compass(obj, type = "pp", save = FALSE, dir_save = dest)))
+  expect_length(list.files(dest), 0)
+  if (!requireNamespace("COMPASS", quietly = TRUE)) {
+    expect_error(plot_compass(obj, type = "scores", save = FALSE), "require COMPASS")
+  }
 })
