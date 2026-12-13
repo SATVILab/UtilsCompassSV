@@ -62,7 +62,7 @@ response_prob <- function(c_obj, exc = NULL) {
     stop(paste0(
       "removing all neg cyt combn (calculated as ",
       all_neg_cyt_combn,
-      ") failed. Please notify package maintainer at rdxmig002@myuct.ac.za."
+      ") failed. Please notify package maintainer at miguel.rodo@outlook.com."
     ))
   }
 
