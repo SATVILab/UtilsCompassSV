@@ -16,7 +16,7 @@ knitr::opts_chunk$set(
 # UtilsCompassSV
 
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/SATVILab/compassutils/workflows/R-CMD-check/badge.svg)](https://github.com/SATVILab/compassutils/actions)
+[![R-CMD-check](https://github.com/SATVILab/UtilsCompassSV/workflows/R-CMD-check/badge.svg)](https://github.com/SATVILab/UtilsCompassSV/actions)
 <!-- badges: end -->
 
 The goal of UtilsCompassSV is to supply useful plotting and utility functions for working with output from COMPASS.
@@ -96,3 +96,7 @@ response_prob(c_obj = c_obj_list[[4]]) %>%
   head() %>%
   pander::pandoc.table()
 ```
+
+## Development
+
+Open the repository in a devcontainer using `ghcr.io/miguelrodo/devcontainers-main:v1.18.0`. Run `pak::local_install_deps(dependencies = NA)` for required packages. Install optional analysis and test dependencies separately. Score plots require a compatible Bioconductor COMPASS installation. Use `type = "pp"` for posterior probabilities alone.
